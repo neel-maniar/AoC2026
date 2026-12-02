@@ -1,6 +1,7 @@
 import System.IO  
 import Control.Monad
 import Data.IntMap (update)
+import Data.List (sortOn, take)
 
 -- split on '\n' character
 split :: String -> [String]
@@ -28,28 +29,14 @@ updateFreqTable key ((x,y):xys)
     | key == x = ((x,y+1):xys)
     | otherwise = ((x,y):(updateFreqTable key xys))
 
+sortFreqTable :: [(a,Int)] -> [(a,Int)]
+sortFreqTable = sortOn snd
 
--- findMaxInFreqTable :: Eq a => [(a,Int)] -> (Maybe a,Int)
--- findMaxInFreqTable [] = (Nothing,-1)
--- findMaxInFreqTable (x:xs)
-
+sParse :: String -> [Int]
+sParse = map strToInt . split 
 
 main = do
-    print $ split "1\n2\n3\n4"
-    print $ split "\n2\n3\n4"
-    print $ split "2\n3\n4"
-    print $ prepend '1' ["23","45","56","78"]
-    print $ map strToInt ["23","45","56","78"]
-    print $ updateFreqTable 3 [(1,2),(3,2),(3,4)]
-    print $ makeFreqTable [1,2,3,4,4,5,5,5,5]
-
--- split :: String -> String
--- split [] = []
--- split (x:xs)
---     | 
-
-
--- main = do
---     contents <- readFile "day1/day1-test-input.txt"
---     print contents
---     print $ split contents
+    contents <- readFile "day1/day1-input.txt"
+    print contents
+    print $ product $ map fst $ take 3 $ reverse $ sortFreqTable $ makeFreqTable $ sParse contents
+    print $ product $ map fst $ take 3 $ sortFreqTable $ makeFreqTable $ sParse contents
