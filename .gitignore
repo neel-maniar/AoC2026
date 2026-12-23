@@ -1,0 +1,13 @@
+### Combination will ignore all files without extension ###
+# Ignore all
+*
+
+# Unignore all with extensions
+!*.*
+
+# Unignore all dirs
+!*/
+
+# Ignore .o, .hi
+*.o
+*.hi
