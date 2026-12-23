@@ -443,7 +443,7 @@ NGWFF is +211,+247 from MWWGJD
 FJV is -39,+165 from DSMMRK
 SWQSPB is between WR and VVD
 MHCC is -271,+152 from D
-KMSR is between PN and TWPTD
+BBPB is between PN and TWPTD
 QCC is at 17874,15273
 JDMFQS is -331,+68 from VTMM
 MWWGJD is at 16169,16765

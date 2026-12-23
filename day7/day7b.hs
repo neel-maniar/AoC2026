@@ -5,6 +5,7 @@ data Edge =   Translation (Vertex, Coordinate)
             | IsAt Coordinate
   deriving (Show)
 type Graph = [(Vertex,Edge)]
+type BackGraph = [(Edge, Vertex)]
 
 add :: Coordinate -> Coordinate -> Coordinate
 add (x,y) (a,b) = (x+a,y+b)
@@ -12,15 +13,15 @@ add (x,y) (a,b) = (x+a,y+b)
 scalarDiv :: Coordinate -> Int -> Coordinate
 scalarDiv (x,y) k = (x `div` k,y `div` k)
 
--- Want to reverse the translation stuff and find BBPB
 parseLine :: String -> (Vertex, Edge)
-parseLine s
-      | length sList == 4 = (sList!!0, IsAt (parseCoordinate (sList!!3)))
-      | length sList == 5 = (sList!!4, Translation (sList!!0,parseCoordinatePlusMinus (sList!!2)))
-      | length sList == 6 = (sList!!0, Between (sList!!3,sList!!5))
-      | otherwise = error "invalid line"
+parseLine s = (sList!!0, edge)
   where
     sList = words s
+    edge
+      | length sList == 4 = IsAt (parseCoordinate (sList!!3))
+      | length sList == 5 = Translation (sList!!4,parseCoordinatePlusMinus (sList!!2))
+      | length sList == 6 = Between (sList!!3,sList!!5)
+      | otherwise = error "invalid line"
   
 parse :: String -> Graph
 parse s = map parseLine $ lines s
@@ -36,7 +37,7 @@ parseCoordinatePlusMinus s = (a,b)
   where
     (a',_:b') = break (==',') s
     (signA:magnitudeA,signB:magnitudeB) = (a',b')
-    (a,b) = (- sign signA * read magnitudeA, -sign signB * read magnitudeB)
+    (a,b) = (sign signA * read magnitudeA, sign signB * read magnitudeB)
 
 sign :: Char -> Int
 sign '+' = 1
@@ -63,4 +64,4 @@ main :: IO ()
 main = do
   contents <- readFile "day7/day7-input.txt"
   let g = parse contents
-  print $ getCoordinate "BBPB" g
+  print $ getCoordinate "SHOVEL" g
